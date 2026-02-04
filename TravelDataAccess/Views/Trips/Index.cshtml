@@ -1,0 +1,62 @@
+@model IEnumerable<Trip>
+@{
+    ViewData["Title"] = "Trip List";
+    var isAdmin = ViewBag.IsAdmin as bool? ?? false;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Danh sách chuyến đi</h2>
+    @if (isAdmin)
+    {
+        <a asp-action="Create" class="btn btn-primary">Thêm chuyến đi</a>
+    }
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Mã</th>
+                <th>Điểm đến</th>
+                <th class="text-end">Giá (USD)</th>
+                <th>Trạng thái</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var trip in Model)
+            {
+                <tr>
+                    <td>@trip.Code</td>
+                    <td>@trip.Destination</td>
+                    <td class="text-end">@trip.Price.ToString("N2")</td>
+                    <td>
+                        <span class="badge @(trip.Status == "Available" ? "bg-success" : "bg-secondary")">
+                            @trip.Status
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        @if (!isAdmin)
+                        {
+                            if (string.Equals(trip.Status, "Available", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <a asp-controller="Bookings" asp-action="Create" asp-route-tripId="@trip.TripId" class="btn btn-outline-primary btn-sm">
+                                    Đặt chỗ
+                                </a>
+                            }
+                            else
+                            {
+                                <button class="btn btn-outline-secondary btn-sm" disabled>Hết chỗ</button>
+                            }
+                        }
+                        else
+                        {
+                            <a asp-action="Edit" asp-route-id="@trip.TripId" class="btn btn-warning btn-sm me-1">Sửa</a>
+                            <a asp-action="Delete" asp-route-id="@trip.TripId" class="btn btn-danger btn-sm">Xóa</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

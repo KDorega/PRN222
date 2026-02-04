@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    var customerName = ViewBag.CustomerName as string ?? "Guest";
+    var roleName = ViewBag.RoleName as string ?? "User";
+}
+
+<div class="row g-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h2 class="card-title mb-2">Xin chào, @customerName!</h2>
+                <p class="card-text text-muted">Bạn đang đăng nhập với vai trò <strong>@roleName</strong>. Chọn chức năng bên dưới để tiếp tục.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Quản lý chuyến đi</h5>
+                <p class="card-text">Xem danh sách chuyến đi hiện có, tạo mới hoặc chỉnh sửa thông tin (Admin).</p>
+                <a asp-controller="Trips" asp-action="Index" class="btn btn-primary">Đi đến Trip List</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Booking của tôi</h5>
+                <p class="card-text">Xem, lọc booking của bạn, tạo booking mới hoặc hủy booking đang chờ.</p>
+                <a asp-controller="Bookings" asp-action="My" class="btn btn-outline-primary">Đi đến My Bookings</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="alert alert-info">
+            • User chỉ có thể xem danh sách chuyến đi và tạo booking.<br />
+            • Admin có đầy đủ quyền CRUD đối với Trip và Booking.
+        </div>
+    </div>
+</div>

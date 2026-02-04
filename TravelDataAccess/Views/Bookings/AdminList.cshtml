@@ -1,0 +1,64 @@
+@model IEnumerable<Booking>
+@{
+    ViewData["Title"] = "Quản lý booking";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@ViewData["Title"]</h2>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Mã khách</th>
+                <th>Tên khách</th>
+                <th>Mã chuyến đi</th>
+                <th>Điểm đến</th>
+                <th>Ngày đặt</th>
+                <th>Trạng thái</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var booking in Model)
+            {
+                <tr>
+                    <td>@booking.Customer.Code</td>
+                    <td>@booking.Customer.FullName</td>
+                    <td>@booking.Trip.Code</td>
+                    <td>@booking.Trip.Destination</td>
+                    <td>@booking.BookingDate.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <span class="badge @GetStatusBadge(booking.Status)">@booking.Status</span>
+                    </td>
+                    <td class="text-center">
+                        <form asp-action="UpdateStatus" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@booking.BookingId" />
+                            <input type="hidden" name="status" value="Confirmed" />
+                            <button type="submit" class="btn btn-success btn-sm me-1">Confirm</button>
+                        </form>
+                        <form asp-action="UpdateStatus" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@booking.BookingId" />
+                            <input type="hidden" name="status" value="Cancelled" />
+                            <button type="submit" class="btn btn-outline-secondary btn-sm me-1">Cancel</button>
+                        </form>
+                        <a asp-action="Edit" asp-route-id="@booking.BookingId" class="btn btn-warning btn-sm me-1">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@booking.BookingId" class="btn btn-danger btn-sm">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@functions {
+    private static string GetStatusBadge(string status) => status switch
+    {
+        "Confirmed" => "bg-success",
+        "Cancelled" => "bg-secondary",
+        _ => "bg-warning text-dark"
+    };
+}

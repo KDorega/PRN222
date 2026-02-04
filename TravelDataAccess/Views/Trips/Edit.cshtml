@@ -1,0 +1,19 @@
+@model Trip
+@{
+    ViewData["Title"] = "Cập nhật chuyến đi";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Edit" method="post" class="card shadow-sm p-4">
+    <input type="hidden" asp-for="TripId" />
+    <partial name="_TripForm" />
+    <div class="d-flex justify-content-between">
+        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+        <button type="submit" class="btn btn-primary">Cập nhật</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
