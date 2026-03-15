@@ -1,0 +1,14 @@
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\bin\Debug\net8.0\GalleryBusiness.deps.json
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\bin\Debug\net8.0\GalleryBusiness.runtimeconfig.json
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\bin\Debug\net8.0\GalleryBusiness.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\bin\Debug\net8.0\GalleryBusiness.pdb
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.csproj.AssemblyReference.cache
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.GeneratedMSBuildEditorConfig.editorconfig
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.AssemblyInfoInputs.cache
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.AssemblyInfo.cs
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.csproj.CoreCompileInputs.cache
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\refint\GalleryBusiness.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.pdb
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.genruntimeconfig.cache
+D:\TestBlazerBTVN\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\ref\GalleryBusiness.dll

@@ -1,0 +1,171 @@
+﻿@page "/admin"
+@rendermode InteractiveServer
+@using GalleryBusiness.Models
+@using GalleryRepositories.Interfaces
+@inject IBookRepository bookRepo
+@inject UserSession session
+@inject NavigationManager nav
+
+<h3>Manage Books (Admin)</h3>
+
+<input placeholder="Search book..." @bind="keyword" />
+<button @onclick="Search">Search</button>
+<button @onclick="LoadBooks">Show All</button>
+
+<br />
+<br />
+
+<button @onclick="ShowCreate">Create New Book</button>
+
+<br />
+<br />
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>ISBN</th>
+        <th>Qty</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var b in books)
+    {
+        <tr>
+            <td>@b.Title</td>
+            <td>@b.Author</td>
+            <td>@b.Category</td>
+            <td>@b.ISBN</td>
+            <td>@b.Quantity</td>
+            <td>
+                <button @onclick="(() => EditBook(b))">Edit</button>
+                <button @onclick="(() => DeleteBook(b.ID))">Delete</button>
+            </td>
+        </tr>
+    }
+
+</table>
+
+@if (showForm)
+{
+    <h4>Book Form</h4>
+
+    <input placeholder="Title" @bind="book.Title" />
+    <br />
+
+    <input placeholder="Author" @bind="book.Author" />
+    <br />
+
+    <input placeholder="Category" @bind="book.Category" />
+    <br />
+
+    <input placeholder="ISBN" @bind="book.ISBN" />
+    <br />
+
+    <input type="number" placeholder="Quantity" @bind="book.Quantity" />
+    <br />
+    <br />
+
+    <button @onclick="SaveBook">Save</button>
+    <p style="color:red">@errorMessage</p>
+}
+
+@code {
+
+    List<Book> books = new();
+    Book book = new Book();
+
+    string keyword;
+    string errorMessage = "";
+    bool showForm = false;
+    bool isEdit = false;
+    bool checkedRole = false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !checkedRole)
+        {
+            checkedRole = true;
+
+            if (session.Role != "Admin")
+            {
+                nav.NavigateTo("/login", true);
+                return;
+            }
+
+            LoadBooks();
+            StateHasChanged();
+        }
+    }
+
+    void LoadBooks()
+    {
+        books = bookRepo.GetAll();
+    }
+
+    void Search()
+    {
+        if (string.IsNullOrWhiteSpace(keyword))
+        {
+            books = bookRepo.GetAll();
+        }
+        else
+        {
+            books = bookRepo.Search(keyword);
+        }
+    }
+
+    void ShowCreate()
+    {
+        book = new Book();
+        showForm = true;
+        isEdit = false;
+    }
+
+    void EditBook(Book b)
+    {
+        book = new Book
+        {
+            ID = b.ID,
+            Title = b.Title,
+            Author = b.Author,
+            Category = b.Category,
+            ISBN = b.ISBN,
+            Quantity = b.Quantity
+        };
+
+        showForm = true;
+        isEdit = true;
+    }
+
+    void SaveBook()
+    {
+        try
+        {
+            if (isEdit)
+            {
+                bookRepo.Update(book);
+            }
+            else
+            {
+                bookRepo.Add(book);
+            }
+
+            showForm = false;
+            errorMessage = "";
+            LoadBooks();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+    }
+
+    void DeleteBook(int id)
+    {
+        bookRepo.Delete(id);
+        LoadBooks();
+    }
+
+}

@@ -1,0 +1,15 @@
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\bin\Debug\net8.0\GalleryRepositories.deps.json
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\bin\Debug\net8.0\GalleryRepositories.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\bin\Debug\net8.0\GalleryRepositories.pdb
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\obj\Debug\net8.0\GalleryRepositories.GeneratedMSBuildEditorConfig.editorconfig
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\obj\Debug\net8.0\GalleryRepositories.AssemblyInfoInputs.cache
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\obj\Debug\net8.0\GalleryRepositories.AssemblyInfo.cs
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\obj\Debug\net8.0\GalleryRepositories.csproj.CoreCompileInputs.cache
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\obj\Debug\net8.0\GalleryRepositories.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\obj\Debug\net8.0\refint\GalleryRepositories.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\obj\Debug\net8.0\GalleryRepositories.pdb
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\obj\Debug\net8.0\ref\GalleryRepositories.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\bin\Debug\net8.0\GalleryBusiness.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\bin\Debug\net8.0\GalleryBusiness.pdb
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\obj\Debug\net8.0\GalleryRepositories.csproj.AssemblyReference.cache
+D:\TestBlazerBTVN\SP26_PRN222\GalleryRepositories\obj\Debug\net8.0\GalleryR.3B8E7E3A.Up2Date

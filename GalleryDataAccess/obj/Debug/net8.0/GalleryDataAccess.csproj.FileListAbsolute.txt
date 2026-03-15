@@ -1,0 +1,17 @@
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryDataAccess.deps.json
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryDataAccess.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryDataAccess.pdb
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.GeneratedMSBuildEditorConfig.editorconfig
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.AssemblyInfoInputs.cache
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.AssemblyInfo.cs
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.csproj.CoreCompileInputs.cache
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\refint\GalleryDataAccess.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.pdb
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\ref\GalleryDataAccess.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryBusiness.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryRepositories.dll
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryBusiness.pdb
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryRepositories.pdb
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.csproj.AssemblyReference.cache
+D:\TestBlazerBTVN\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryD.288A7940.Up2Date

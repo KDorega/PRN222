@@ -1,0 +1,47 @@
+﻿@page "/login"
+@rendermode InteractiveServer
+@using GalleryRepositories.Interfaces
+@inject IUserRepository userRepo
+@inject NavigationManager nav
+@inject UserSession session
+<h3>Login</h3>
+
+<input placeholder="Email" @bind="email" />
+<br />
+<input placeholder="Password" type="password" @bind="password" />
+<br />
+<button @onclick="HandleLogin">Login</button>
+
+<p style="color:red">@message</p>
+
+@code {
+
+    string email;
+    string password;
+    string message;
+
+    void HandleLogin()
+    {
+        var user = userRepo.Login(email, password);
+
+        if (user == null)
+        {
+            message = "Invalid login";
+        }
+        else
+        {
+            session.UserID = user.ID;
+            session.Role = user.Role;
+
+            if (user.Role == "Admin")
+            {
+                nav.NavigateTo("/admin");
+            }
+            else
+            {
+                nav.NavigateTo("/student");
+            }
+        }
+    }
+
+}

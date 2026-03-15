@@ -1,0 +1,107 @@
+﻿@page "/student"
+@rendermode InteractiveServer
+@using GalleryBusiness.Models
+@using GalleryRepositories.Interfaces
+@inject IBookRepository bookRepo
+@inject UserSession session
+@inject NavigationManager nav
+@inject IBorrowRepository borrowRepo
+<h3>Search & Borrow (Student)</h3>
+
+<input placeholder="Search book..." @bind="keyword" />
+<button @onclick="Search">Search</button>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>ISBN</th>
+        <th>Qty</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var b in books)
+    {
+        <tr>
+            <td>@b.Title</td>
+            <td>@b.Author</td>
+            <td>@b.Category</td>
+            <td>@b.ISBN</td>
+            <td>@b.Quantity</td>
+            <td>
+                <button @onclick="(() => BorrowBook(b))">Borrow</button>
+            </td>
+        </tr>
+    }
+
+</table>
+
+<p style="color:green">@message</p>
+
+@code {
+
+    List<Book> books = new();
+    string keyword;
+    string message;
+
+    bool checkedRole = false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !checkedRole)
+        {
+            checkedRole = true;
+
+            if (session.Role != "Student")
+            {
+                nav.NavigateTo("/login", true);
+                return;
+            }
+
+            books = bookRepo.GetAll();
+
+            StateHasChanged(); // bắt buộc để UI render lại
+        }
+    }
+
+    void Search()
+    {
+        if (string.IsNullOrWhiteSpace(keyword))
+        {
+            books = bookRepo.GetAll();
+        }
+        else
+        {
+            books = bookRepo.Search(keyword);
+        }
+    }
+
+    
+    void BorrowBook(Book b)
+    {
+        if (b.Quantity <= 0)
+        {
+            message = "Book not available";
+            return;
+        }
+
+        // giảm số lượng sách
+        b.Quantity -= 1;
+        bookRepo.Update(b);
+
+        // tạo record mượn
+        var record = new BorrowRecord
+        {
+            BookID = b.ID,
+            UserID = session.UserID,
+            BorrowDate = DateTime.Now
+        };
+
+        borrowRepo.Add(record);
+
+        message = "Borrow successful";
+
+        books = bookRepo.GetAll();
+    }
+}
